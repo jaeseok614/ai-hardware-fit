@@ -1,4 +1,4 @@
-# Weekly local-model value report — 2026-11-23
+# Weekly local-model value report — 2026-11-30
 
 같은 공개 벤치마크 안에서만 모델을 비교한 AI Hardware Fit 주간 요약입니다.
 
@@ -8,7 +8,7 @@
 
 ## 이번 주 변경
 
-- 벤치마크 모델 추가: Aion 1.0 Instruct 2.3B, Mistral Large 4 1T A52B
+- 지난 스냅샷 이후 모델·점수·VRAM 추천 변경이 없습니다.
 
 ## VRAM별 최고 점수
 
