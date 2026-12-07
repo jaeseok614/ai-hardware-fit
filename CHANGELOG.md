@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Weekly model catalog verification
+
+- Added Qwen4-35B-A3B, Inkling 2 Mini, Rumble-2-Flash and PaddleOCR-VL-1.8 from official model cards and release notes. Catalog: 357 local models.
+- Recorded publisher evaluations separately from hardware measurements; left Rumble single-stream speed unverified and documented hybrid/mixed-precision sizing limits.
+- No GPU or API pricing changes were included without an official change verified in this run. [Verification notes](docs/maintenance/2026-12-07-weekly.md)
+
 ## 2026-11-23 — Weekly catalog verification
 
 - Added Microsoft Aion 1.0 Instruct 2.3B with full BF16 checkpoint sizing, conservative GQA KV, a publisher Transformers recipe and explicit unverified speed/runtime limits. Catalog: 353 local models; 17 API pricing entries after adding GPT-6.2 Astra/Sol and Claude Fable 5.2/Haiku 5.5, plus a Sonnet cache-hit correction. [Verification](docs/maintenance/2026-11-23-weekly.md)

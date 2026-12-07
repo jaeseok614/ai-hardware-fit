@@ -134,7 +134,7 @@ test("checkpoint counts include auxiliary encoders and MoE uses full weights", (
 
 test("new audio speed is explicitly unknown and S2 Pro is noncommercial", () => {
   const rows = data.audioModels.filter((item) => item.speedStatus === "unverified");
-  assert.equal(rows.length, 6);
+  assert.equal(rows.length, 7);
   for (const row of rows) {
     assert.equal(row.realtimeBase, 0);
     assert.ok(data.modelMetadata[row.name].sourceUrl.startsWith("https://huggingface.co/"));
@@ -142,6 +142,31 @@ test("new audio speed is explicitly unknown and S2 Pro is noncommercial", () => 
     assert.ok(policy, `${row.name} must have a license policy`);
   }
   assert.equal(data.modelLicensePolicies["Fish Audio S2 Pro"].commercialUse, "noncommercial");
+});
+
+test("December open models are catalogued with source-backed memory and speed caveats", () => {
+  const qwen4 = data.models.find((row) => row.name === "Qwen4-35B-A3B");
+  assert.equal(qwen4.params, 57);
+  assert.equal(qwen4.active, 3.8);
+  assert.equal(qwen4.context, 1024);
+  assert.match(qwen4.summary.en, /generic estimates/);
+  assert.equal(data.modelMetadata[qwen4.name].verifiedAt, "2026-12-07");
+
+  const inkling = data.models.find((row) => row.name === "Inkling 2 Mini");
+  assert.equal(inkling.params, 26.4);
+  assert.equal(inkling.active, 5.4);
+  assert.match(inkling.summary.en, /mixed precision/);
+  assert.equal(data.modelMetadata[inkling.name].qualityBenchmark.value, 20.1);
+
+  const rumble = data.audioModels.find((row) => row.name === "Rumble-2-Flash");
+  assert.equal(rumble.params, 0.5);
+  assert.equal(rumble.realtimeBase, 0);
+  assert.equal(rumble.speedStatus, "unverified");
+
+  const paddle = data.ocrModels.find((row) => row.name === "PaddlePaddle/PaddleOCR-VL-1.8");
+  assert.equal(paddle.params, 0.9);
+  assert.equal(data.modelMetadata[paddle.name].qualityBenchmark.value, 97.44);
+  assert.match(data.modelMetadata[paddle.name].qualityBenchmark.note, /파이프라인/);
 });
 
 test("quality evaluation conditions remain separate and GLM uses its publisher", () => {

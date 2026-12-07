@@ -1716,3 +1716,12 @@ Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
 Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
   "Aion 1.0 Instruct 2.3B": { sourceUrl: "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B", verifiedAt: "2026-11-23", checkpointParameters: 2288831488, qualityBenchmark: quality("MMLU-Pro 33.35", "MMLU-Pro (Microsoft publisher evaluation, lm-evaluation-harness)", 33.35, "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B", "제작사 공개 평가·로컬 실측 아님") },
 });
+
+// Official model cards and publisher reports checked 2026-12-07. Quality and
+// pipeline throughput are publisher results, not local hardware measurements.
+Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
+  "Qwen4-35B-A3B": { sourceUrl: "https://huggingface.co/Qwen/Qwen4-35B-A3B", verifiedAt: "2026-12-07", releaseDate: "2026-12-04", checkpointParameters: 57000000000 },
+  "Inkling 2 Mini": { sourceUrl: "https://huggingface.co/thinkingmachines/Inkling-2-Mini", verifiedAt: "2026-12-07", releaseDate: "2026-11-20", checkpointParameters: 26400000000, qualityBenchmark: quality("AA Index v5 20.1", "Artificial Analysis Intelligence Index v5.0 (model-card publisher evaluation)", 20.1, "https://huggingface.co/thinkingmachines/Inkling-2-Mini", "공개 모델 카드 평가·로컬 실측 아님") },
+  "Rumble-2-Flash": { sourceUrl: "https://huggingface.co/Reson8/Rumble-2-Flash", verifiedAt: "2026-12-07", releaseDate: "2026-11-18" },
+  "PaddlePaddle/PaddleOCR-VL-1.8": { sourceUrl: "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8", verifiedAt: "2026-12-07", releaseDate: "2026-12-03", checkpointParameters: 1000000000, qualityBenchmark: quality("OmniDocBench v1.6 97.44", "OmniDocBench v1.6 (publisher full-page pipeline)", 97.44, "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8", "PP-DocLayoutV4 포함 공개 파이프라인 평가·로컬 실측 아님") },
+});
