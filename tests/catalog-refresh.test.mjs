@@ -90,7 +90,7 @@ test("MiniCPM5 uses checkpoint parameters and separates publisher evaluation fro
 
 test("GPU preset counts exclude the custom-input placeholder", () => {
   assert.equal(data.gpus.filter((gpu) => gpu.id === "custom").length, 1);
-  assert.equal(data.gpus.filter((gpu) => gpu.id !== "custom").length, 160);
+  assert.equal(data.gpus.filter((gpu) => gpu.id !== "custom").length, 162);
   const source = fs.readFileSync("app.js", "utf8");
   assert.doesNotMatch(source, /\$\{GPU_PRESETS\.length\}/);
 });
@@ -134,7 +134,7 @@ test("checkpoint counts include auxiliary encoders and MoE uses full weights", (
 
 test("new audio speed is explicitly unknown and S2 Pro is noncommercial", () => {
   const rows = data.audioModels.filter((item) => item.speedStatus === "unverified");
-  assert.equal(rows.length, 7);
+  assert.equal(rows.length, 10);
   for (const row of rows) {
     assert.equal(row.realtimeBase, 0);
     assert.ok(data.modelMetadata[row.name].sourceUrl.startsWith("https://huggingface.co/"));
@@ -200,9 +200,35 @@ test("API catalog is separate and contains standard rather than batch/fast price
     // pricing record must still remain separate from local sizing records.
     assert.equal(Object.hasOwn(row, "active"), false);
   }
-  assert.equal(data.apiModels.length, 17);
+  assert.equal(data.apiModels.length, 18);
   assert.match(data.apiModels.find((item) => item.id === "deepseek-v4.1-flash").note.en, /Peak rates/);
   assert.match(data.apiModels.find((item) => item.id === "google-gemini-3.8-flash").note.en, /2027-01-01/);
+});
+
+test("2026-12-14 verified model and hardware additions keep evidence caveats", () => {
+  const sage = data.models.find((row) => row.name === "Sage-Evolve-35B");
+  assert.equal(sage.params, 36);
+  assert.equal(sage.active, 3);
+  assert.equal(data.modelMetadata[sage.name].verifiedAt, "2026-12-14");
+  for (const name of ["qvac/VisionPsy2-490M", "qvac/VisionPsy2-850M"]) {
+    const row = data.ocrModels.find((item) => item.name === name);
+    assert.equal(row.speedStatus, "unverified");
+    assert.match(row.summary.en, /KV upper bound/);
+    assert.equal(data.modelMetadata[name].verifiedAt, "2026-12-14");
+  }
+  for (const name of ["TranscribePsy2-0.6B", "TranscribePsy2-250M-EU-sub", "Phonon 40M Korean"]) {
+    const row = data.audioModels.find((item) => item.name === name);
+    assert.equal(row.realtimeBase, 0);
+    assert.equal(row.speedStatus, "unverified");
+    assert.equal(data.modelMetadata[name].verifiedAt, "2026-12-14");
+  }
+  assert.equal(data.audioModels.find((row) => row.name === "Phonon 40M Korean").license, "CC BY-NC 4.0");
+  assert.equal(data.apiModels.find((row) => row.id === "openai-gpt-6.3-astra").inputPerMTokUsd, 8);
+  assert.equal(data.apiModels.find((row) => row.id === "openai-gpt-6.3-astra").outputPerMTokUsd, 40);
+  assert.equal(data.apiModels.find((row) => row.id === "openai-gpt-6.3-astra").verifiedAt, "2026-12-14");
+  assert.equal(data.apiPricingMeta.verifiedAt, "2026-12-14");
+  assert.ok(data.gpus.some((row) => row.id === "m6-32" && row.vram === 32 && row.bandwidth === 170 && row.requiresSystemQuote && row.msrpUsd === undefined));
+  assert.ok(data.gpus.some((row) => row.id === "m5ultra-512" && row.vram === 512 && row.requiresSystemQuote));
 });
 
 

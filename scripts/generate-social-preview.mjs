@@ -34,7 +34,7 @@ function main() {
   text(72, 192, "CAN MY GPU", 5, colors.white);
   text(72, 254, "RUN THIS?", 5, colors.white);
   text(72, 326, "3 MODELS / QUANT / RUN COMMAND", 2, colors.mutedOnDark);
-  text(72, 386, "151 GPU PRESETS / 332 AI MODELS", 3, colors.mint);
+  text(72, 386, "162 GPU PRESETS / 363 AI MODELS", 3, colors.mint);
   rect(72, 448, 520, 1, [57, 82, 95]);
   text(72, 477, "MEASURED / REFERENCED / CALCULATED", 2, colors.white);
 

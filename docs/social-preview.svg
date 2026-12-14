@@ -3,7 +3,7 @@
   <text x="72" y="94" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#f8fcfd">AI HARDWARE FIT</text>
   <text x="72" y="128" font-family="Arial, sans-serif" font-size="19" fill="#bcd2dc">OPEN SOURCE / NO SIGNUP</text><rect x="72" y="164" width="72" height="5" fill="#83d8bd"/>
   <text x="72" y="238" font-family="Arial, sans-serif" font-size="60" font-weight="900" fill="#f8fcfd">CAN MY GPU</text><text x="72" y="304" font-family="Arial, sans-serif" font-size="60" font-weight="900" fill="#f8fcfd">RUN THIS?</text>
-  <text x="72" y="350" font-family="Arial, sans-serif" font-size="21" fill="#bcd2dc">3 MODELS / QUANT / RUN COMMAND</text><text x="72" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#83d8bd">151 GPU PRESETS / 332 AI MODELS</text>
+  <text x="72" y="350" font-family="Arial, sans-serif" font-size="21" fill="#bcd2dc">3 MODELS / QUANT / RUN COMMAND</text><text x="72" y="420" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#83d8bd">162 GPU PRESETS / 363 AI MODELS</text>
   <line x1="72" x2="592" y1="449" y2="449" stroke="#39525f"/><text x="72" y="494" font-family="Arial, sans-serif" font-size="19" fill="#f8fcfd">MEASURED / REFERENCED / CALCULATED</text>
   <rect x="690" y="58" width="526" height="524" fill="#fafcfd" stroke="#c6d3dc" stroke-width="2"/>
   <text x="726" y="112" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#125b7f">PICK A GPU. GET AN ANSWER.</text><text x="726" y="154" font-family="Arial, sans-serif" font-size="31" font-weight="800" fill="#122734">RTX 5070 TI / 16 GB</text><line x1="726" x2="1180" y1="176" y2="176" stroke="#c6d3dc"/>

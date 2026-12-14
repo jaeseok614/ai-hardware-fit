@@ -1706,6 +1706,17 @@ Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
   "Fish Audio S2 Pro": { ...meta("2026-03-09", "https://huggingface.co/fishaudio/s2-pro"), verifiedAt: "2026-09-30" },
 });
 
+// Official model cards, product release notes and API pricing checked 2026-12-14.
+// Evaluation figures and speed claims remain publisher results, not local measurements.
+Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
+  "Sage-Evolve-35B": { sourceUrl: "https://huggingface.co/internlm/Sage-Evolve-35B", verifiedAt: "2026-12-14", checkpointParameters: 36000000000 },
+  "qvac/VisionPsy2-490M": { sourceUrl: "https://huggingface.co/qvac/VisionPsy2-490M", verifiedAt: "2026-12-14", checkpointParameters: 490000000 },
+  "qvac/VisionPsy2-850M": { sourceUrl: "https://huggingface.co/qvac/VisionPsy2-850M", verifiedAt: "2026-12-14", checkpointParameters: 850000000 },
+  "TranscribePsy2-0.6B": { sourceUrl: "https://huggingface.co/qvac/TranscribePsy2-0.6B", verifiedAt: "2026-12-14", checkpointParameters: 627020000 },
+  "TranscribePsy2-250M-EU-sub": { sourceUrl: "https://huggingface.co/qvac/TranscribePsy2-250M-EU-sub", verifiedAt: "2026-12-14", checkpointParameters: 253930000 },
+  "Phonon 40M Korean": { sourceUrl: "https://huggingface.co/gradium/phonon-40m-ko", verifiedAt: "2026-12-14", checkpointParameters: 50500000 },
+});
+
 // Verified 2026-11-19; publisher quality evaluations are not hardware measurements.
 Object.assign(window.LLM_GPU_CHECKER_DATA.modelMetadata, {
   "Mistral Large 4 1T A52B": { sourceUrl: "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B", verifiedAt: "2026-11-19", ggufSourceUrl: "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF", weightSourceUrl: "https://huggingface.co/api/models/ggml-org/Mistral-Large-4-1T-A52B-GGUF?blobs=true", qualityBenchmark: quality("AA Intelligence Index v5 26", "AA Intelligence Index v5 (publisher report)", 26, "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B", "제작사 공개 평가·로컬 실측 아님") },
